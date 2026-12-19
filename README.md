@@ -1,8 +1,8 @@
-# SegundoParcial - API REST de Gestión de Reclamos
+# ExamenFInal - API REST de Gestión de Reclamos
 
 ## 1. Descripción del proyecto
 
-**SegundoParcial** es una API REST desarrollada en **Visual Basic .NET (.NET 8)** con **ASP.NET Core Web API**, **Entity Framework Core 8** y **SQL Server** para registrar, consultar y dar seguimiento a los reclamos presentados por los usuarios de una organización, administrando además las categorías y los estados de atención.
+**ExamenFInal** es una API REST desarrollada en **Visual Basic .NET (.NET 8)** con **ASP.NET Core Web API**, **Entity Framework Core 8** y **SQL Server** para registrar, consultar y dar seguimiento a los reclamos presentados por los usuarios de una organización, administrando además las categorías y los estados de atención.
 
 La solución implementa **Inyección de Dependencias**, **Migraciones de Entity Framework Core** con carga inicial de datos (*Seed Data*) y **Manejo Global Centralizado de Excepciones** (`Middleware` + `Exceptions`), respetando el flujo en capas:
 `Controller -> Service -> Repository -> Entity Framework Core -> SQL Server`.
@@ -23,18 +23,18 @@ La solución implementa **Inyección de Dependencias**, **Migraciones de Entity 
 ## 3. Estructura completa del repositorio
 
 ```text
-SegundoParcial/
+ExamenFInal/
 ├── .gitignore
-├── SegundoParcial.sln
+├── ExamenFInal.sln
 ├── README.md
 ├── Scripts/
 │   └── ReclamosDB.sql                               # Script SQL Server (BD, 3 tablas, FKs, UNIQUE y Seed Data)
 ├── Evidencias/
-│   ├── SegundoParcial_Evidencias_Bruno.html         # Evidencia HTML interactiva con requests y responses
-│   ├── SegundoParcial.postman_collection.json       # Colección exportada compatible con Postman v2.1
+│   ├── ExamenFInal_Evidencias_Bruno.html         # Evidencia HTML interactiva con requests y responses
+│   ├── ExamenFInal.postman_collection.json       # Colección exportada compatible con Postman v2.1
 │   ├── Local.json                                   # Entorno importable para Bruno Desktop
-│   └── SegundoParcial_BrunoCollection/              # Colección Bruno (.bru) + Orquestador CLI (run_tests.bat)
-└── SegundoParcial/
+│   └── ExamenFInal_BrunoCollection/              # Colección Bruno (.bru) + Orquestador CLI (run_tests.bat)
+└── ExamenFInal/
     ├── Controllers/                                 # CategoriasController, EstadosController, ReclamosController
     ├── Services/                                    # Reglas de negocio y generación automática de NumeroReclamo
     ├── Repositories/                                # Acceso a datos con EF Core e Include()
@@ -81,7 +81,7 @@ SegundoParcial/
 ## 5. Instrucciones para configurar y ejecutar el proyecto
 
 ### Paso 1: Configurar cadena de conexión
-En `SegundoParcial/appsettings.json`, verifique su instancia de SQL Server (`Server=localhost`, `Server=.\SQLEXPRESS` o `Server=(localdb)\mssqllocaldb`):
+En `ExamenFInal/appsettings.json`, verifique su instancia de SQL Server (`Server=localhost`, `Server=.\SQLEXPRESS` o `Server=(localdb)\mssqllocaldb`):
 
 ```json
 "ConnectionStrings": {
@@ -100,9 +100,9 @@ En `SegundoParcial/appsettings.json`, verifique su instancia de SQL Server (`Ser
   Abra `Scripts/ReclamosDB.sql` en **SQL Server Management Studio (SSMS)** y ejecútelo.
 
 ### Paso 3: Ejecutar en Visual Studio 2022
-Abra `SegundoParcial.sln` y presione **F5**. El navegador se abrirá automáticamente en **`https://localhost:54628/swagger/index.html`**.
+Abra `ExamenFInal.sln` y presione **F5**. El navegador se abrirá automáticamente en **`https://localhost:54628/swagger/index.html`**.
 
 ### Paso 4: Ejecutar pruebas y revisar evidencias
-- **Evidencia HTML interactiva:** Abra `Evidencias/SegundoParcial_Evidencias_Bruno.html` en su navegador.
-- **Bruno Desktop / CLI:** Abra la carpeta `Evidencias/SegundoParcial_BrunoCollection` en Bruno o ejecute `run_tests.bat`.
-- **Postman:** Importe `Evidencias/SegundoParcial.postman_collection.json`.
+- **Evidencia HTML interactiva:** Abra `Evidencias/ExamenFInal_Evidencias_Bruno.html` en su navegador.
+- **Bruno Desktop / CLI:** Abra la carpeta `Evidencias/ExamenFInal_BrunoCollection` en Bruno o ejecute `run_tests.bat`.
+- **Postman:** Importe `Evidencias/ExamenFInal.postman_collection.json`.
