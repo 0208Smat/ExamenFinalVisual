@@ -1,0 +1,1081 @@
+{
+  "info": {
+    "name": "ExamenFinal - Reclamos API",
+    "description": "",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Listar categorias activas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "",
+        "url": {
+          "raw": "{{baseUrl}}/api/categorias",
+          "protocol": "",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "categorias"
+          ],
+          "query": [],
+          "variable": []
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              "// Tests",
+              "pm.test(\"Debe retornar 200 OK y solo categorias activas\", function() {",
+              "  pm.expect(pm.response.code).to.equal(200);",
+              "  const items = pm.response.json();",
+              "  pm.expect(items).to.be.an(\"array\");",
+              "  pm.expect(items.every(c => c.estado === true)).to.equal(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "example",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/categorias",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categorias"
+              ],
+              "query": [],
+              "variable": []
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8",
+              "name": "content-type",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "date",
+              "value": "Sat, 19 Dec 2026 00:26:25 GMT",
+              "name": "date",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "server",
+              "value": "Kestrel",
+              "name": "server",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "transfer-encoding",
+              "value": "chunked",
+              "name": "transfer-encoding",
+              "description": "",
+              "type": "text"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n  {\n    \"categoriaID\": 1,\n    \"nombre\": \"Urgente\",\n    \"descripcion\": \"Priorizar\",\n    \"estado\": true\n  },\n  {\n    \"categoriaID\": 2,\n    \"nombre\": \"Intermedio\",\n    \"descripcion\": \"Atender en lo posible\",\n    \"estado\": true\n  },\n  {\n    \"categoriaID\": 3,\n    \"nombre\": \"Secundario\",\n    \"descripcion\": \"Despriorizar\",\n    \"estado\": true\n  },\n  {\n    \"categoriaID\": 5,\n    \"nombre\": \"string2\",\n    \"descripcion\": \"string\",\n    \"estado\": true\n  }\n]",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "2. Consultar categoria por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "",
+        "url": {
+          "raw": "{{baseUrl}}/api/categorias/1",
+          "protocol": "",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "categorias",
+            "1"
+          ],
+          "query": [],
+          "variable": []
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              "// Tests",
+              "pm.test(\"Debe retornar 200 OK y CategoriaID 1\", function() {",
+              "  pm.expect(pm.response.code).to.equal(200);",
+              "  pm.expect(pm.response.json().categoriaID).to.equal(1);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "example",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/categorias/1",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categorias",
+                "1"
+              ],
+              "query": [],
+              "variable": []
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8",
+              "name": "content-type",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "date",
+              "value": "Sat, 19 Dec 2026 00:26:42 GMT",
+              "name": "date",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "server",
+              "value": "Kestrel",
+              "name": "server",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "transfer-encoding",
+              "value": "chunked",
+              "name": "transfer-encoding",
+              "description": "",
+              "type": "text"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"categoriaID\": 1,\n  \"nombre\": \"Urgente\",\n  \"descripcion\": \"Priorizar\",\n  \"estado\": true\n}",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "3. Listar estados disponibles",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "",
+        "url": {
+          "raw": "{{baseUrl}}/api/estados",
+          "protocol": "",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "estados"
+          ],
+          "query": [],
+          "variable": []
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              "// Tests",
+              "pm.test(\"Debe retornar 200 OK y contener Pendiente\", function() {",
+              "  pm.expect(pm.response.code).to.equal(200);",
+              "  pm.expect(pm.response.json().length).to.be.at.least(1);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "example",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/estados",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "estados"
+              ],
+              "query": [],
+              "variable": []
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8",
+              "name": "content-type",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "date",
+              "value": "Sat, 19 Dec 2026 00:26:50 GMT",
+              "name": "date",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "server",
+              "value": "Kestrel",
+              "name": "server",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "transfer-encoding",
+              "value": "chunked",
+              "name": "transfer-encoding",
+              "description": "",
+              "type": "text"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n  {\n    \"estadoID\": 1,\n    \"descripcion\": \"Pendiente\"\n  },\n  {\n    \"estadoID\": 2,\n    \"descripcion\": \"Resuelto\"\n  },\n  {\n    \"estadoID\": 3,\n    \"descripcion\": \"Cancelado\"\n  },\n  {\n    \"estadoID\": 4,\n    \"descripcion\": \"Bloqueado\"\n  }\n]",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "4. Consultar estado por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "",
+        "url": {
+          "raw": "{{baseUrl}}/api/estados/1",
+          "protocol": "",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "estados",
+            "1"
+          ],
+          "query": [],
+          "variable": []
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              "// Tests",
+              "pm.test(\"Debe retornar 200 OK y descripcion Pendiente\", function() {",
+              "  pm.expect(pm.response.code).to.equal(200);",
+              "  pm.expect(pm.response.json().descripcion).to.equal(\"Pendiente\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "example",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/estados/1",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "estados",
+                "1"
+              ],
+              "query": [],
+              "variable": []
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8",
+              "name": "content-type",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "date",
+              "value": "Sat, 19 Dec 2026 00:27:02 GMT",
+              "name": "date",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "server",
+              "value": "Kestrel",
+              "name": "server",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "transfer-encoding",
+              "value": "chunked",
+              "name": "transfer-encoding",
+              "description": "",
+              "type": "text"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"estadoID\": 1,\n  \"descripcion\": \"Pendiente\"\n}",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "5. Registrar nuevo reclamo",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "",
+        "url": {
+          "raw": "{{baseUrl}}/api/reclamos",
+          "protocol": "",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reclamos"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombreSolicitante\": \"Juan Pérez\",\n  \"documento\": \"4567890\",\n  \"asunto\": \"Problema con el servicio\",\n  \"categoriaID\": 1,\n  \"descripcion\": \"No puedo acceder al servicio solicitado.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              "// Tests",
+              "pm.test(\"Debe retornar 201 Created\", function() {",
+              "  pm.expect(pm.response.code).to.equal(201);",
+              "});",
+              "pm.test(\"Genera NumeroReclamo automatico y estado Pendiente\", function() {",
+              "  pm.expect(pm.response.json().numeroReclamo).to.include(\"REC-\");",
+              "  pm.expect(pm.response.json().nombreEstado).to.equal(\"Pendiente\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "example",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reclamos",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reclamos"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombreSolicitante\": \"Juan Pérez\",\n  \"documento\": \"4567890\",\n  \"asunto\": \"Problema con el servicio\",\n  \"categoriaID\": 1,\n  \"descripcion\": \"No puedo acceder al servicio solicitado.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8",
+              "name": "content-type",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "date",
+              "value": "Sat, 19 Dec 2026 00:27:12 GMT",
+              "name": "date",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "server",
+              "value": "Kestrel",
+              "name": "server",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "location",
+              "value": "https://localhost:56820/api/reclamos/3",
+              "name": "location",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "transfer-encoding",
+              "value": "chunked",
+              "name": "transfer-encoding",
+              "description": "",
+              "type": "text"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"reclamoID\": 3,\n  \"numeroReclamo\": \"REC-2026-0003\",\n  \"nombreSolicitante\": \"Juan Pérez\",\n  \"documento\": \"4567890\",\n  \"asunto\": \"Problema con el servicio\",\n  \"categoriaID\": 1,\n  \"nombreCategoria\": \"Urgente\",\n  \"descripcion\": \"No puedo acceder al servicio solicitado.\",\n  \"estadoID\": 1,\n  \"nombreEstado\": \"Pendiente\",\n  \"fechaRegistro\": \"2026-12-18T21:27:12.783\"\n}",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "6. Validar rechazo de categoria inactiva (ID 4)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "",
+        "url": {
+          "raw": "{{baseUrl}}/api/reclamos",
+          "protocol": "",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reclamos"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombreSolicitante\": \"Ana Torres\",\n  \"documento\": \"5112233\",\n  \"asunto\": \"Reclamo en categoría inactiva\",\n  \"categoriaID\": 4,\n  \"descripcion\": \"Intento sobre categoría inactiva.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              "// Tests",
+              "pm.test(\"Debe retornar 409 Conflict por regla de negocio (categoria inactiva)\", function() {",
+              "  pm.expect(pm.response.code).to.equal(409);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "example",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reclamos",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reclamos"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombreSolicitante\": \"Ana Torres\",\n  \"documento\": \"5112233\",\n  \"asunto\": \"Reclamo en categoría inactiva\",\n  \"categoriaID\": 4,\n  \"descripcion\": \"Intento sobre categoría inactiva.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json",
+              "name": "content-type",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "date",
+              "value": "Sat, 19 Dec 2026 00:27:54 GMT",
+              "name": "date",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "server",
+              "value": "Kestrel",
+              "name": "server",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "transfer-encoding",
+              "value": "chunked",
+              "name": "transfer-encoding",
+              "description": "",
+              "type": "text"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"statusCode\": 409,\n  \"mensaje\": \"Conflicto con una regla de negocio.\",\n  \"detalle\": \"La categoría 'string' se encuentra inactiva y no admite nuevos reclamos.\",\n  \"fechaUtc\": \"2026-12-19T00:27:54.3834623Z\",\n  \"errores\": null\n}",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "7. Listar todos los reclamos con relaciones",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "",
+        "url": {
+          "raw": "{{baseUrl}}/api/reclamos",
+          "protocol": "",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reclamos"
+          ],
+          "query": [],
+          "variable": []
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              "// Tests",
+              "pm.test(\"Debe retornar 200 OK con nombreCategoria y nombreEstado\", function() {",
+              "  pm.expect(pm.response.code).to.equal(200);",
+              "  const primero = pm.response.json()[0];",
+              "  pm.expect(primero).to.have.property(\"nombreCategoria\");",
+              "  pm.expect(primero).to.have.property(\"nombreEstado\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "example",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reclamos",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reclamos"
+              ],
+              "query": [],
+              "variable": []
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8",
+              "name": "content-type",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "date",
+              "value": "Sat, 19 Dec 2026 00:28:45 GMT",
+              "name": "date",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "server",
+              "value": "Kestrel",
+              "name": "server",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "transfer-encoding",
+              "value": "chunked",
+              "name": "transfer-encoding",
+              "description": "",
+              "type": "text"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n  {\n    \"reclamoID\": 4,\n    \"numeroReclamo\": \"REC-2026-0004\",\n    \"nombreSolicitante\": \"Pedro Sosa\",\n    \"documento\": \"4998877\",\n    \"asunto\": \"Intento manipulando estado\",\n    \"categoriaID\": 1,\n    \"nombreCategoria\": \"Urgente\",\n    \"descripcion\": \"Enviando estadoID manual.\",\n    \"estadoID\": 1,\n    \"nombreEstado\": \"Pendiente\",\n    \"fechaRegistro\": \"2026-12-18T21:28:27.563\"\n  },\n  {\n    \"reclamoID\": 3,\n    \"numeroReclamo\": \"REC-2026-0003\",\n    \"nombreSolicitante\": \"Juan Pérez\",\n    \"documento\": \"4567890\",\n    \"asunto\": \"Problema con el servicio\",\n    \"categoriaID\": 1,\n    \"nombreCategoria\": \"Urgente\",\n    \"descripcion\": \"No puedo acceder al servicio solicitado.\",\n    \"estadoID\": 1,\n    \"nombreEstado\": \"Pendiente\",\n    \"fechaRegistro\": \"2026-12-18T21:27:12.783\"\n  },\n  {\n    \"reclamoID\": 2,\n    \"numeroReclamo\": \"REC-2026-0002\",\n    \"nombreSolicitante\": \"Juanito\",\n    \"documento\": \"1222333\",\n    \"asunto\": \"IA\",\n    \"categoriaID\": 1,\n    \"nombreCategoria\": \"Urgente\",\n    \"descripcion\": \"Ok\",\n    \"estadoID\": 1,\n    \"nombreEstado\": \"Pendiente\",\n    \"fechaRegistro\": \"2026-12-18T21:04:53.84\"\n  },\n  {\n    \"reclamoID\": 1,\n    \"numeroReclamo\": \"REC-2026-0001\",\n    \"nombreSolicitante\": \"Pepito\",\n    \"documento\": \"4888222\",\n    \"asunto\": \"PC no anda\",\n    \"categoriaID\": 1,\n    \"nombreCategoria\": \"Urgente\",\n    \"descripcion\": \"Pantalla azul\",\n    \"estadoID\": 1,\n    \"nombreEstado\": \"Pendiente\",\n    \"fechaRegistro\": \"2026-12-18T20:58:57.123\"\n  }\n]",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "8. Consultar reclamo por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "",
+        "url": {
+          "raw": "{{baseUrl}}/api/reclamos/{{reclamoCreadoId}}",
+          "protocol": "",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reclamos",
+            "{{reclamoCreadoId}}"
+          ],
+          "query": [],
+          "variable": []
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              "// Tests",
+              "pm.test(\"Debe retornar 200 OK con el detalle completo\", function() {",
+              "  pm.expect(pm.response.code).to.equal(200);",
+              "  pm.expect(pm.response.json().reclamoID).to.equal(pm.variables.get(\"reclamoCreadoId\"));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "example",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reclamos/{{reclamoCreadoId}}",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reclamos",
+                "{{reclamoCreadoId}}"
+              ],
+              "query": [],
+              "variable": []
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8",
+              "name": "content-type",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "date",
+              "value": "Sat, 19 Dec 2026 00:28:58 GMT",
+              "name": "date",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "server",
+              "value": "Kestrel",
+              "name": "server",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "transfer-encoding",
+              "value": "chunked",
+              "name": "transfer-encoding",
+              "description": "",
+              "type": "text"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"reclamoID\": 3,\n  \"numeroReclamo\": \"REC-2026-0003\",\n  \"nombreSolicitante\": \"Juan Pérez\",\n  \"documento\": \"4567890\",\n  \"asunto\": \"Problema con el servicio\",\n  \"categoriaID\": 1,\n  \"nombreCategoria\": \"Urgente\",\n  \"descripcion\": \"No puedo acceder al servicio solicitado.\",\n  \"estadoID\": 1,\n  \"nombreEstado\": \"Pendiente\",\n  \"fechaRegistro\": \"2026-12-18T21:27:12.783\"\n}",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "9. Validar 404 Not Found en reclamo inexistente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "",
+        "url": {
+          "raw": "{{baseUrl}}/api/reclamos/999999",
+          "protocol": "",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reclamos",
+            "999999"
+          ],
+          "query": [],
+          "variable": []
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              "// Tests",
+              "pm.test(\"Debe retornar 404 Not Found manejado por ExceptionHandlingMiddleware\", function() {",
+              "  pm.expect(pm.response.code).to.equal(404);",
+              "  pm.expect(pm.response.json().statusCode).to.equal(404);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "example",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reclamos/999999",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reclamos",
+                "999999"
+              ],
+              "query": [],
+              "variable": []
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json",
+              "name": "content-type",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "date",
+              "value": "Sat, 19 Dec 2026 00:29:15 GMT",
+              "name": "date",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "server",
+              "value": "Kestrel",
+              "name": "server",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "transfer-encoding",
+              "value": "chunked",
+              "name": "transfer-encoding",
+              "description": "",
+              "type": "text"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"statusCode\": 404,\n  \"mensaje\": \"Recurso no encontrado.\",\n  \"detalle\": \"No se encontró el reclamo con ID 999999.\",\n  \"fechaUtc\": \"2026-12-19T00:29:16.5032619Z\",\n  \"errores\": null\n}",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "10. Actualizar estado del reclamo a Resuelto",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "",
+        "url": {
+          "raw": "{{baseUrl}}/api/reclamos/{{reclamoCreadoId}}/estado",
+          "protocol": "",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reclamos",
+            "{{reclamoCreadoId}}",
+            "estado"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estadoID\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              "// Tests",
+              "pm.test(\"Debe retornar 200 OK con NombreEstado En Proceso\", function() {",
+              "  pm.expect(pm.response.code).to.equal(200);",
+              "  pm.expect(pm.response.json().estadoID).to.equal(2);",
+              "  pm.expect(pm.response.json().nombreEstado).to.equal(\"En Proceso\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "example",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reclamos/{{reclamoCreadoId}}/estado",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reclamos",
+                "{{reclamoCreadoId}}",
+                "estado"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estadoID\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8",
+              "name": "content-type",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "date",
+              "value": "Sat, 19 Dec 2026 00:29:28 GMT",
+              "name": "date",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "server",
+              "value": "Kestrel",
+              "name": "server",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "transfer-encoding",
+              "value": "chunked",
+              "name": "transfer-encoding",
+              "description": "",
+              "type": "text"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"reclamoID\": 3,\n  \"numeroReclamo\": \"REC-2026-0003\",\n  \"nombreSolicitante\": \"Juan Pérez\",\n  \"documento\": \"4567890\",\n  \"asunto\": \"Problema con el servicio\",\n  \"categoriaID\": 1,\n  \"nombreCategoria\": \"Urgente\",\n  \"descripcion\": \"No puedo acceder al servicio solicitado.\",\n  \"estadoID\": 2,\n  \"nombreEstado\": \"Resuelto\",\n  \"fechaRegistro\": \"2026-12-18T21:27:12.783\"\n}",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://localhost:56820",
+      "type": "default"
+    },
+    {
+      "key": "reclamoCreadoId",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}
