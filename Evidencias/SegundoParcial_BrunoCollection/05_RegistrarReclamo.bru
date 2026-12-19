@@ -1,0 +1,35 @@
+meta {
+  name: 5. Registrar nuevo reclamo
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/reclamos
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nombreSolicitante": "Juan Pérez",
+    "documento": "4567890",
+    "asunto": "Problema con el servicio",
+    "categoriaID": 1,
+    "descripcion": "No puedo acceder al servicio solicitado."
+  }
+}
+
+vars:post-response {
+  reclamoCreadoId: res.body.reclamoID
+}
+
+tests {
+  test("Debe retornar 201 Created", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+  test("Genera NumeroReclamo automatico y estado Pendiente", function() {
+    expect(res.getBody().numeroReclamo).to.include("REC-");
+    expect(res.getBody().nombreEstado).to.equal("Pendiente");
+  });
+}

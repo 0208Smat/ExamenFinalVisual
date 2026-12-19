@@ -1,0 +1,20 @@
+meta {
+  name: 8. Listar todos los reclamos con relaciones
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/reclamos
+  body: none
+  auth: none
+}
+
+tests {
+  test("Debe retornar 200 OK con nombreCategoria y nombreEstado", function() {
+    expect(res.getStatus()).to.equal(200);
+    const primero = res.getBody()[0];
+    expect(primero).to.have.property("nombreCategoria");
+    expect(primero).to.have.property("nombreEstado");
+  });
+}

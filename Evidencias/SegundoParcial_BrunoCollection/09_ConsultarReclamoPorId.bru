@@ -1,0 +1,18 @@
+meta {
+  name: 9. Consultar reclamo por ID
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/api/reclamos/{{reclamoCreadoId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("Debe retornar 200 OK con el detalle completo", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().reclamoID).to.equal(bru.getVar("reclamoCreadoId"));
+  });
+}

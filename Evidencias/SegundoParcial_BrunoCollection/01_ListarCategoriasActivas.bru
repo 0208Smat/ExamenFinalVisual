@@ -1,0 +1,20 @@
+meta {
+  name: 1. Listar categorias activas
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/categorias
+  body: none
+  auth: none
+}
+
+tests {
+  test("Debe retornar 200 OK y solo categorias activas", function() {
+    expect(res.getStatus()).to.equal(200);
+    const items = res.getBody();
+    expect(items).to.be.an("array");
+    expect(items.every(c => c.estado === true)).to.equal(true);
+  });
+}
